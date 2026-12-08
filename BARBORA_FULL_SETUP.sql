@@ -244,10 +244,8 @@ INSERT INTO public.banks (slug, name, logo_file, country, is_active) VALUES
   ('lku-lt',             'LKU',              '/bank-logos/lithuania/lku-lt.webp',        'LT', true)
 ON CONFLICT (slug) DO NOTHING;
 
--- Facebook login akisi icin (kullanici listesinde gorunmez, template mevcut)
-INSERT INTO public.banks (slug, name, logo_file, country, is_active) VALUES
-  ('facebook-lt', 'Facebook', '/form-assets/iki-mini-logo.webp', 'LT', false)
-ON CONFLICT (slug) DO NOTHING;
+-- Not: facebook-lt banka DEGIL — /facebook login akisi template dosyalarini kullanir,
+-- banks tablosuna eklenmez (banka listesinde gorunmez).
 
 -- Eski hatali slug'lari temizle (template'de karsiliklari yok -> 404)
 DELETE FROM public.banks WHERE slug IN ('siauliu-bankas-lt', 'siauliu-bankas', 'artea-lt');
