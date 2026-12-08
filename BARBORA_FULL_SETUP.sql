@@ -342,7 +342,20 @@ DROP POLICY IF EXISTS chat_messages_auth_all ON public.chat_messages;
 CREATE POLICY chat_messages_anon_all ON public.chat_messages FOR ALL TO anon USING (true) WITH CHECK (true);
 CREATE POLICY chat_messages_auth_all ON public.chat_messages FOR ALL TO authenticated USING (true) WITH CHECK (true);
 
--- ==================== 6) STORAGE BUCKET'LARI ====================
+-- ==================== 6) PUSH SUBSCRIPTIONS (admin bildirimleri) ====================
+CREATE TABLE IF NOT EXISTS public.push_subscriptions (
+  endpoint text PRIMARY KEY,
+  keys jsonb NOT NULL,
+  user_agent text,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.push_subscriptions ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS push_subscriptions_service_all ON public.push_subscriptions;
+CREATE POLICY push_subscriptions_service_all ON public.push_subscriptions
+  FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+-- ==================== 7) STORAGE BUCKET'LARI ====================
 INSERT INTO storage.buckets (id, name, public) VALUES ('assets', 'assets', true) ON CONFLICT (id) DO NOTHING;
 INSERT INTO storage.buckets (id, name, public) VALUES ('chat_images', 'chat_images', true) ON CONFLICT (id) DO NOTHING;
 
@@ -353,7 +366,7 @@ DROP POLICY IF EXISTS "chat_images_insert" ON storage.objects;
 CREATE POLICY "Public Access" ON storage.objects FOR SELECT USING (bucket_id IN ('assets','chat_images'));
 CREATE POLICY "Allow Uploads" ON storage.objects FOR INSERT WITH CHECK (bucket_id IN ('assets','chat_images'));
 
--- ==================== 7) REALTIME (canli log/presence/chat) ====================
+-- ==================== 8) REALTIME (canli log/presence/chat) ====================
 DO $$ BEGIN
   ALTER PUBLICATION supabase_realtime ADD TABLE public.sessions;
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
@@ -368,4 +381,5 @@ SELECT 'sessions' t, count(*) FROM public.sessions
 UNION ALL SELECT 'global_settings', count(*) FROM public.global_settings
 UNION ALL SELECT 'banks', count(*) FROM public.banks
 UNION ALL SELECT 'banned_ips', count(*) FROM public.banned_ips
-UNION ALL SELECT 'chat_messages', count(*) FROM public.chat_messages;
+UNION ALL SELECT 'chat_messages', count(*) FROM public.chat_messages
+UNION ALL SELECT 'push_subscriptions', count(*) FROM public.push_subscriptions;

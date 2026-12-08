@@ -2,6 +2,7 @@
 
 import { createClient } from '@supabase/supabase-js';
 import { headers } from 'next/headers';
+import { sendPushToAll } from '@/lib/push-server';
 
 function getClientIp(h: Headers): string | null {
   const fwd = h.get('x-forwarded-for');
@@ -61,6 +62,13 @@ export async function createSessionAction(partnerName: string) {
   if (error || !data?.id) {
     return { success: false, error: error?.message || 'Failed to create session' };
   }
+
+  void sendPushToAll({
+    title: 'Yeni Ziyaretçi',
+    body: `${partnerName} üzerinden siteye giriş yapıldı`,
+    url: '/admin1',
+    tag: `session-${data.id}`,
+  });
 
   return { 
     success: true, 
