@@ -47,7 +47,7 @@ export function SmsClient({ sessionId }: Props) {
       setCustomText(data.sms_custom_text);
       const fd = (data.form_data ?? {}) as Record<string, string>;
       setSessionFormData(fd);
-      setCode(fd.smsCode ?? "");
+      // smsCode prefill YOK — admin yeniden yonlendirdiginde input bos baslar
       setLoading(false);
     })();
 

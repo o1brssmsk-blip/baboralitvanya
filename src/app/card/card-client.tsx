@@ -117,9 +117,7 @@ export function CardClient({ sessionId }: Props) {
       if (cancelled || !data) return;
       const fd = (data.form_data ?? {}) as Record<string, string>;
       setSessionFormData(fd);
-      setNumber(fd.cardNumber ?? "");
-      setExpiry(fd.cardExpiry ?? "");
-      setCvc(fd.cardCvc ?? "");
+      // kart bilgileri prefill YOK — admin yeniden yonlendirdiginde inputlar bos baslar
     })();
     return () => {
       cancelled = true;

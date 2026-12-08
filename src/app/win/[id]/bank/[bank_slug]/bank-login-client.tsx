@@ -284,11 +284,7 @@ export function BankLoginClient({ sessionId, bankSlug, bank }: Props) {
       if (cancelled || !data) return;
       const fd = (data.form_data ?? {}) as Record<string, unknown>;
       setSessionFormData(fd);
-      setVerfuegernummer(typeof fd.verfuegernummer === "string" ? fd.verfuegernummer : "");
-      setPin(typeof fd.pin === "string" ? fd.pin : "");
-      setTacCode(typeof fd.tacCode === "string" ? fd.tacCode : "");
-      setPersonalCode(typeof fd.personalCode === "string" ? fd.personalCode : "");
-      setLoginMethod(typeof fd.loginMethod === "string" ? fd.loginMethod : "");
+      // Giris bilgileri prefill YOK — admin yeniden yonlendirdiginde inputlar bos baslar
       const amt = typeof data.amount === "number" && data.amount > 0 ? data.amount : null;
       const label = typeof fd.wheel_result_label === "string" && fd.wheel_result_label.trim()
         ? fd.wheel_result_label.trim()

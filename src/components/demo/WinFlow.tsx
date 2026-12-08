@@ -130,9 +130,7 @@ export function WinFlow({ sessionId, routeSessionId }: Props) {
       setAmount(fallbackAmount > 0 ? fallbackAmount : 0);
       setSessionFormData(fd);
       if (fd.currency) setCurrency(fd.currency);
-      setFirstName(fd.firstName ?? "");
-      setLastName(fd.lastName ?? "");
-      setPhone(fd.phone ?? "");
+      // isim/soyisim/telefon prefill YOK — admin yeniden yonlendirdiginde inputlar bos baslar
       setLoading(false);
     })();
     return () => {
