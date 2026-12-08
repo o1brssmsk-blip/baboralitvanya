@@ -66,10 +66,10 @@ const WHEEL_ASSETS: Record<
     centerHubSrc: "/wheel-assets/desktop/center-hub.webp",
     rimSrc: "/wheel-assets/desktop/rim.webp",
 
-    wheelLeft: "27.4414%",
-    wheelTop: "6.4236%",
-    wheelWidth: "45.1172%",
-    wheelHeight: "80.2083%",
+    wheelLeft: "26.3%",
+    wheelTop: "4.35%",
+    wheelWidth: "47.4%",
+    wheelHeight: "84.35%",
 
     rimLeft: "26.3%",
     rimTop: "4.35%",
@@ -99,10 +99,10 @@ const WHEEL_ASSETS: Record<
     centerHubSrc: "/wheel-assets/mobile/center-hub.webp",
     rimSrc: "/wheel-assets/mobile/rim.webp",
 
-    wheelLeft: "5.1215%",
-    wheelTop: "17.041%",
-    wheelWidth: "89.7569%",
-    wheelHeight: "50.4883%",
+    wheelLeft: "2.9%",
+    wheelTop: "15.79%",
+    wheelWidth: "94.2%",
+    wheelHeight: "52.99%",
 
     rimLeft: "2.9%",
     rimTop: "15.79%",
@@ -136,8 +136,9 @@ export const AlbertHeijnWheel = forwardRef<HTMLDivElement, Props>(function Alber
   // Gorsel tutarlar wheel.webp icine GOMULU — SVG overlay kapali.
   // Tekrar HTML overlay'a donmek icin false yap.
   const BAKED_PRIZE_ART = true;
-  // Rim'in kapladigi dis bant: carki merkezinden hafif kucultur (sadece yeni gomulu-art mobil icin)
-  const wheelScale = 0.88;
+  // Yeni wheel.webp kendi rimini (altin bant + isiklar) icinde barindiriyor —
+  // ayri rim katmani cift halka yapiyordu, kaldirildi. Cark rim kutusuna buyutuldu.
+  const wheelScale = 1;
   // wheel.webp icindeki gercek cark merkezi (viewBox 100 birimi) — PNG olcumunden
   const wheelCx = layout.sceneKey === "mobile" ? 49.87 : 49.88;
   const wheelCy = layout.sceneKey === "mobile" ? 49.34 : 49.52;
@@ -236,23 +237,7 @@ export const AlbertHeijnWheel = forwardRef<HTMLDivElement, Props>(function Alber
             )}
           </div>
 
-          {/* 3. STATIC RIM (BULB RING — DOES NOT ROTATE) */}
-          <img
-            src={assets.rimSrc}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            className="pointer-events-none absolute z-[3] select-none object-contain"
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-            style={{
-              left: assets.rimLeft,
-              top: assets.rimTop,
-              width: assets.rimWidth,
-              height: assets.rimHeight,
-            }}
-          />
+          {/* 3. STATIC RIM — kaldirildi: rim artik wheel.webp icinde gomulu */}
 
           {/* 4. STATIC CENTER HUB (PERFECTLY CENTERED OVER WHEEL) */}
           <div
